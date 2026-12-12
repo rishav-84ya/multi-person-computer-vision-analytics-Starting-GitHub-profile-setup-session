@@ -1,0 +1,43 @@
+models:
+  detection: "yolo11n.pt"
+  pose: "yolo11n-pose.pt"
+
+tracking:
+  tracker_yaml: "bytetrack.yaml"
+  track_buffer: 30
+  confidence: 0.25
+  iou: 0.50
+  image_size: 640
+  device: "cpu"
+
+behavior:
+  enable_pose: true
+  pose_interval: 5
+  pose_image_size: 320
+  pose_confidence: 0.35
+  walking_px_per_sec: 18
+  assumed_video_fps: 25
+  max_track_gap_frames: 30
+  device: "cpu"
+
+analytics:
+  loitering_seconds: 15
+  stationary_threshold_px: 12
+
+preprocessing:
+  # Set below 1.0 to brighten low-light frames for inference; 1.0 disables it.
+  low_light_gamma: 1.0
+
+runtime:
+  display: true
+
+paths:
+  output_dir: "output"
+
+# Coordinates are pixel positions in your video.
+# Replace these example points after checking your video's resolution.
+zones:
+  - name: "Zone A - Gaming Table"
+    points: [[50, 80], [350, 80], [350, 300], [50, 300]]
+  - name: "Zone B - Cashier"
+    points: [[400, 80], [620, 80], [620, 300], [400, 300]]
