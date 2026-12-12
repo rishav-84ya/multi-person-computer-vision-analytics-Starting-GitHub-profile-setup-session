@@ -338,3 +338,6 @@ show them in real footage.
    installed model stack.
 4. For multiple camera streams, design bounded queues and per-stream timing/monitoring;
    this project currently processes one source at a time.
+
+
+by-rishav
