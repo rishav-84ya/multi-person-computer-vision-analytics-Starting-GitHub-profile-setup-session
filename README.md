@@ -1,18 +1,104 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:087F35&height=220&section=header&text=Computer%20Vision%20Analytics&fontSize=38&fontColor=FFFFFF&animation=fadeIn" alt="Computer Vision Analytics"/>
+<img src="docs/vision-lab.svg" width="100%" alt="Animated illustrative computer vision interface"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1000&color=39FF88&center=true&vCenter=true&width=650&lines=Detection;Tracking;Video%20analytics" alt="Detection | Tracking | Video analytics"/>
+# Multi-Person Computer Vision & Behavior Analytics
 
-| **Detection** | **Tracking** | **Video analytics** |
-| :---: | :---: | :---: |
-| ![Project](https://img.shields.io/badge/PROJECT-000000?style=for-the-badge&labelColor=087F35) | ![Code](https://img.shields.io/badge/SOURCE-000000?style=for-the-badge&logo=github) | ![Lab](https://img.shields.io/badge/RISHAV-LAB-087F35?style=for-the-badge) |
+**Transform video frames into tracked-person trajectories, behavior labels and structured spatial events.**
+
+![Python](https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=39FF88)
+![YOLO11](https://img.shields.io/badge/YOLO11-087F35?style=for-the-badge)
+![OpenCV](https://img.shields.io/badge/OpenCV-000000?style=for-the-badge&logo=opencv&logoColor=39FF88)
+![ByteTrack](https://img.shields.io/badge/ByteTrack-087F35?style=for-the-badge)
+[![Demo](https://img.shields.io/badge/WATCH-DEMO-39FF88?style=for-the-badge&logo=youtube&logoColor=black)](demo/Generic%20PnP%20Monitor%20%28Display%29%202026-12-12%2009.27%20PM.mp4)
+
+[Architecture](#system-architecture) • [Results](#recorded-results) • [Quick start](#quick-start) • [Technical reference](#technical-reference)
 
 </div>
 
----
+## Research overview
 
-# Multi-Person Computer Vision and Behavior Analytics
+An educational computer vision pipeline combining pretrained object detection, multi-object tracking, optional pose estimation and configurable polygon analytics. It processes one authorized video or camera source at a time and exports annotated video and timestamped events. It does not identify people or infer intent.
+
+| Detection & tracking | Spatial intelligence |
+| :--- | :--- |
+| YOLO11n person detection, bounding boxes, confidence and short-term ByteTrack IDs. | Polygon membership, entry/exit, cumulative dwell and stationary-duration rules. |
+| **Behavior estimation** | **Visual analytics** |
+| Walking, standing and optional wrist-above-shoulder heuristic. | Trajectory trails, zone outlines, FPS, annotated MP4 and structured JSON. |
+
+## Recorded results
+
+| Committed event log | Earlier documented CPU run |
+| :---: | :---: |
+| **78 event records** | **4.26 processing FPS** |
+| **32 zone transitions** | **30.03 seconds of video** |
+| **2 distinct track IDs** | **14 tests passed (recorded)** |
+
+<img src="docs/event-distribution.svg" width="100%" alt="Bar chart of actual committed event counts"/>
+
+The committed JSON spans 00:00:00.00–00:00:58.43 and contains 16 entries, 16 exits, 23 walking, 21 standing and 2 hand-raised/reaching records. Track IDs are not unique identities. The older audit describes a separate 31-event webcam run without zone transitions; its FPS and test results were not rerun for this redesign. No ground-truth accuracy benchmark is available.
+
+## Demo & evidence
+
+| Artifact | Explore |
+|---|---|
+| Screen-recorded demo | [Open video](demo/Generic%20PnP%20Monitor%20%28Display%29%202026-12-12%2009.27%20PM.mp4) |
+| Annotated output | [MP4](Casino_CV_Analytics/output/annotated_video.mp4) |
+| Structured analytics | [events.json](Casino_CV_Analytics/output/events.json) |
+| Historical verification | [Audit report](Casino_CV_Analytics/AUDIT_REPORT.md) |
+
+## System architecture
+
+```mermaid
+flowchart TD
+ A[Camera or video] --> B[OpenCV capture and timing]
+ B --> C[Optional gamma adjustment]
+ C --> D[YOLO11n person detection]
+ D --> E[ByteTrack association]
+ E --> F[Motion and optional pose heuristics]
+ E --> G[Polygon membership and dwell]
+ F --> H[Event logger]
+ G --> H
+ F --> I[Visual overlay]
+ G --> I
+ H --> J[JSON events]
+ I --> K[Annotated MP4]
+```
+
+## Quick start
+
+Run from the actual project subdirectory:
+
+```powershell
+git clone https://github.com/rishav-84ya/multi-person-computer-vision-analytics-Starting-GitHub-profile-setup-session.git
+cd multi-person-computer-vision-analytics-Starting-GitHub-profile-setup-session/Casino_CV_Analytics
+py -3.11 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py --camera 0 --max-seconds 60
+```
+
+For tests, install pytest separately if necessary: `python -m pip install pytest`, then `python -m pytest -q`. Use authorized footage only; calibrate polygon coordinates to the actual camera. Model weights are present in the repository tree; their integrity and compatibility have not been checked here.
+
+## Source explorer
+
+| Module | Responsibility |
+|---|---|
+| [main.py](Casino_CV_Analytics/main.py) | Pipeline orchestration |
+| [config.yaml](Casino_CV_Analytics/config.yaml) | Model and zone configuration |
+| [detection/detector.py](Casino_CV_Analytics/detection/detector.py) | YOLO and ByteTrack |
+| [behavior/action_classifier.py](Casino_CV_Analytics/behavior/action_classifier.py) | Motion and pose heuristics |
+| [analytics/zone_manager.py](Casino_CV_Analytics/analytics/zone_manager.py) | Zone transitions and dwell |
+| [logging_utils/event_logger.py](Casino_CV_Analytics/logging_utils/event_logger.py) | JSON event logging |
+| [visualization/overlay.py](Casino_CV_Analytics/visualization/overlay.py) | Annotated video overlay |
+| [tests/test_analytics.py](Casino_CV_Analytics/tests/test_analytics.py) | Automated tests |
+| [LICENSE](Casino_CV_Analytics/LICENSE) | Project license |
+
+## Technical reference
+
+The original engineering documentation follows, with historical observations retained for reproducibility. Paths in that reference are relative to [Casino_CV_Analytics/](Casino_CV_Analytics/). The original documentation's statements about absent weights and outputs predate the currently committed artifacts.
+
+### Original project documentation
 
 A Python project that detects people in video, assigns short-term tracking IDs, checks
 whether each person is inside configured polygon zones, estimates simple movement and
@@ -22,7 +108,7 @@ This is an educational/practical-assignment baseline. It is not production surve
 software, does not identify people, and has not been evaluated against annotated
 ground-truth footage.
 
-## What the system does
+#### What the system does
 
 ```text
 Camera or video
@@ -40,7 +126,7 @@ The center point is used for zone membership and movement estimates. For a live 
 event timestamps, dwell, and movement use elapsed capture time; for a video file, they
 use the source video's frame timing.
 
-## Project layout
+#### Project layout
 
 | Path | Purpose |
 |---|---|
@@ -59,7 +145,7 @@ use the source video's frame timing.
 The `__init__.py` files mark the feature directories as Python packages. There is no
 sample input video in the project; provide authorized footage or use a connected camera.
 
-## End-to-end pipeline
+#### End-to-end pipeline
 
 1. **Load options.** `main.py` reads `config.yaml`, validates that it is a YAML mapping,
    checks the input source, and creates the output directory.
@@ -91,9 +177,9 @@ sample input video in the project; provide authorized footage or use a connected
    reports output paths, processed frame count, average processing FPS, smoothed FPS, and
    machine information.
 
-## Function and class reference
+#### Function and class reference
 
-### `main.py`
+#### `main.py`
 
 | Function or entry point | Responsibility |
 |---|---|
@@ -102,7 +188,7 @@ sample input video in the project; provide authorized footage or use a connected
 | `process_video(input_path, config_path, max_seconds=None, camera_index=None)` | Runs the full pipeline. Supports file and camera sources, bounded runs, timing, event logging, overlays, video writing, cleanup, and a final run report. |
 | `if __name__ == "__main__"` | Defines mutually exclusive `--input`/`--camera` arguments, configuration and duration options, then calls `process_video`. |
 
-### Detection and tracking
+#### Detection and tracking
 
 **`PersonTracker`** in `detection/detector.py`
 
@@ -115,7 +201,7 @@ sample input video in the project; provide authorized footage or use a connected
 second tracker. The helper is an off-the-shelf detector/tracker configuration, not a
 custom re-identification model.
 
-### Behavior
+#### Behavior
 
 **`BehaviorAnalyzer`** in `behavior/action_classifier.py`
 
@@ -129,7 +215,7 @@ Pose evaluation runs every `pose_interval` processed frames. It matches pose box
 tracked boxes using IoU and checks COCO shoulder/wrist keypoints. The result is a simple
 heuristic, not semantic action recognition. Sitting is not currently classified.
 
-### Zone analytics
+#### Zone analytics
 
 **`ZoneManager`** in `analytics/zone_manager.py`
 
@@ -144,7 +230,7 @@ Dwell totals are maintained per `(track_id, zone_name)` and accumulate over mult
 visits. When `timestamp_seconds` is not supplied, the manager derives time from frame
 index and FPS.
 
-### Logging and visualization
+#### Logging and visualization
 
 **`EventLogger`** in `logging_utils/event_logger.py`
 
@@ -162,7 +248,7 @@ index and FPS.
 | `reset_overlay_state()` | Clears saved trail and last-seen data between pipeline runs. |
 | `draw_overlay(frame, persons, actions, zone_states, zone_configs, fps, frame_index)` | Draws configured zone boundaries and labels, tracked person boxes, IDs, action labels, zone/dwell text, center trails, FPS, frame number, and person count. It also removes old trails. |
 
-## Configuration guide
+#### Configuration guide
 
 Edit `config.yaml` for the target video or camera. Zone coordinates are **pixels in the
 input frame**, not percentages.
@@ -194,7 +280,7 @@ threshold, match threshold, score fusion, and its own lost-track buffer. The con
 zones are examples, not camera-calibrated casino locations. Draw zones to match the
 actual view and make sure frame dimensions are large enough for every vertex.
 
-## Setup on Windows
+#### Setup on Windows
 
 Python 3.11 is recommended. Use a Python version supported by the installed PyTorch and
 Ultralytics packages. Run these commands from the project directory in PowerShell:
@@ -219,9 +305,9 @@ If PowerShell prevents environment activation, either use Command Prompt's
 .\venv\Scripts\python.exe main.py --camera 0 --max-seconds 60
 ```
 
-## Running the project
+#### Running the project
 
-### Webcam
+#### Webcam
 
 With no source option, the program uses camera `0`:
 
@@ -238,7 +324,7 @@ python main.py --camera 0 --max-seconds 60
 Use another camera index if needed. The preview opens by default; press `Q` to stop.
 `--max-seconds` bounds the capture even when inference is slower than the camera.
 
-### Video file
+#### Video file
 
 ```powershell
 python main.py --input "C:\path\to\authorized_video.mp4"
@@ -255,7 +341,7 @@ To run without an on-screen preview, set `runtime.display: false` in `config.yam
 `--camera` and `--input` are mutually exclusive. The optional `--config` argument can
 select another YAML file.
 
-## Outputs and event format
+#### Outputs and event format
 
 Each successful run writes or replaces:
 
@@ -279,7 +365,7 @@ are strings; `dwell_time_sec` is numeric. Actions may include `ZONE_ENTER`, `ZON
 `ZONE_EXIT_VIDEO_END`, `Walking`, `Standing`, `Hand Raised / Reaching`, and `Loitering`.
 Behavior events are logged when the label changes, rather than on every frame.
 
-## Tests and verification
+#### Tests and verification
 
 Run the automated suite from the project directory:
 
@@ -299,7 +385,7 @@ because the sample polygons did not cover the observed people. The synthetic pip
 test verifies zone transitions; calibrate the actual polygons and record a new demo to
 show them in real footage.
 
-## How to calibrate zones and prepare a demo
+#### How to calibrate zones and prepare a demo
 
 1. Run a short capture to check the frame resolution and camera placement.
 2. In `config.yaml`, replace each example polygon's pixel vertices with the intended
@@ -313,7 +399,7 @@ show them in real footage.
 6. Record the machine, device, model, input size/FPS, pose setting, preview setting, and
    measured FPS when presenting results.
 
-### Suggested presentation walkthrough
+#### Suggested presentation walkthrough
 
 1. Explain the problem: turn a video stream into tracked-person movement, zone, and
    simple behavior events.
@@ -326,7 +412,7 @@ show them in real footage.
 5. Discuss trade-offs and limitations honestly: CPU speed, camera-specific zone tuning,
    heuristic behavior labels, and possible missed detections or ID switches.
 
-## Limitations and responsible use
+#### Limitations and responsible use
 
 - Walking/Standing depend on pixel motion and camera perspective. They are not semantic
   action recognition.
@@ -343,7 +429,7 @@ show them in real footage.
 - Use only public or authorized footage, follow applicable privacy rules, avoid
   identifying people, and secure generated video and event files.
 
-## Performance roadmap
+#### Performance roadmap
 
 1. Record a repeatable baseline on the target hardware and representative footage.
 2. Compare detector image sizes and pose intervals while checking detection/behavior
