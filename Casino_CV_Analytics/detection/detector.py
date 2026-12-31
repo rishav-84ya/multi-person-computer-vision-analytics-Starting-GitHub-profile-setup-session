@@ -1,10 +1,10 @@
-from ultralytics import YOLO
 
 
 class PersonTracker:
     """YOLO person detector with Ultralytics' persistent ByteTrack integration."""
 
     def __init__(self, model_path, tracking_cfg):
+        from ultralytics import YOLO
         self.model = YOLO(model_path)
         self.tracking_cfg = tracking_cfg
 

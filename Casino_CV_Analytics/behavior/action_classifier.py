@@ -1,5 +1,10 @@
 import math
-from ultralytics import YOLO
+
+
+def YOLO(path):
+    """Load the optional pose runtime only when a model is requested."""
+    from ultralytics import YOLO as load_model
+    return load_model(path)
 
 
 def iou_xyxy(a, b):

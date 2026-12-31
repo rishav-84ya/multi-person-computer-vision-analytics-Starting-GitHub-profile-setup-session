@@ -235,7 +235,8 @@ def process_video(input_path, config_path, max_seconds=None, camera_index=None):
             cap.release()
             if writer is not None:
                 writer.release()
-            cv2.destroyAllWindows()
+            if cfg["runtime"]["display"]:
+                cv2.destroyAllWindows()
 
     print("\n[COMPLETE]")
     print(f"Annotated video: {output_path}")

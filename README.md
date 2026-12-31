@@ -47,6 +47,8 @@ The committed JSON spans 00:00:00.00–00:00:58.43 and contains 16 entries, 16 e
 | Structured analytics | [events.json](Casino_CV_Analytics/output/events.json) |
 | Historical verification | [Audit report](Casino_CV_Analytics/AUDIT_REPORT.md) |
 
+![Animated illustration of Tracking pipeline](docs/project-motion.svg)
+
 ## System architecture
 
 ```mermaid
@@ -66,6 +68,8 @@ flowchart TD
 ```
 
 ## Quick start
+
+For a machine without a display, set `runtime.display` to `false` in [config.yaml](Casino_CV_Analytics/config.yaml). Video and event output can still be written.
 
 Run from the actual project subdirectory:
 
@@ -438,3 +442,11 @@ show them in real footage.
    installed model stack.
 4. For multiple camera streams, design bounded queues and per-stream timing/monitoring;
    this project currently processes one source at a time.
+
+---
+
+<p align="center">
+  <a href="https://github.com/rishav-84ya"><img src="https://raw.githubusercontent.com/rishav-84ya/rishav-84ya/main/art/rishav.png" width="54" height="54" alt="Rishav Chaurasiya pixel portrait"></a><br>
+  <strong>Rishav Chaurasiya</strong><br>
+  <a href="https://github.com/rishav-84ya">GitHub profile · @rishav-84ya</a> &nbsp; · &nbsp; <a href="https://github.com/rishav-84ya/multi-person-computer-vision-analytics-Starting-GitHub-profile-setup-session">Repository</a> &nbsp; · &nbsp; <a href="https://github.com/rishav-84ya?tab=repositories">All projects</a>
+</p>
